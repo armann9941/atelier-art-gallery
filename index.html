@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore open-access museum artworks in a quiet digital gallery. Discover, save, and share works from collections around the world." />
+  <meta name="theme-color" content="#0c0b0a" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Atelier — Open-Access Art Gallery" />
+  <meta property="og:description" content="Explore open-access museum artworks in a quiet digital gallery." />
+  <title>Atelier — Open-Access Art Gallery</title>
+  <link rel="icon" type="image/svg+xml" href="assets/atelier-icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <main id="stage" class="stage" aria-live="polite">
+    <div id="artwork-backdrop" class="artwork-backdrop" aria-hidden="true"></div>
+    <div id="loader" class="loader is-active" aria-label="Loading artwork"><span class="loader-ring"></span></div>
+    <img id="artwork-image" class="artwork-image" alt="Museum artwork" referrerpolicy="no-referrer" />
+
+    <figcaption id="artwork-caption" class="artwork-caption">
+      <span id="daily-badge" class="daily-badge" hidden>Artwork of the day</span>
+      <span id="art-museum" class="museum-tag"></span>
+      <h1 id="art-title" class="art-title">Loading</h1>
+      <p id="art-meta" class="art-meta"></p>
+      <a id="art-link" class="art-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Museum ↗</a>
+    </figcaption>
+
+    <section id="room-view" class="room-view" aria-label="Immersive gallery room" aria-hidden="true" hidden>
+      <div id="room-scene" class="room-scene" data-wall="linen">
+        <div class="room-ceiling" aria-hidden="true">
+          <span class="ceiling-light ceiling-light-left"></span>
+          <span class="ceiling-light ceiling-light-right"></span>
+        </div>
+        <div class="room-side-wall room-side-wall-left" aria-hidden="true">
+          <span class="wall-sconce"></span>
+        </div>
+        <div class="room-side-wall room-side-wall-right" aria-hidden="true">
+          <span class="wall-sconce"></span>
+        </div>
+        <div class="room-wall">
+          <div class="wall-cornice" aria-hidden="true"></div>
+          <div class="wall-panel-moulding" aria-hidden="true"></div>
+          <div class="wall-gallery-light wall-gallery-light-left" aria-hidden="true"></div>
+          <div class="wall-gallery-light wall-gallery-light-right" aria-hidden="true"></div>
+          <div id="room-artworks" class="room-artworks" data-count="2"></div>
+          <div class="wall-baseboard" aria-hidden="true"></div>
+        </div>
+        <div class="room-floor" aria-hidden="true"></div>
+        <div class="gallery-bench" aria-hidden="true">
+          <span class="bench-seat"></span>
+          <span class="bench-leg bench-leg-left"></span>
+          <span class="bench-leg bench-leg-right"></span>
+        </div>
+        <div class="room-info-plaque">
+          <span id="room-index" class="room-index">GALLERY 01 / 05</span>
+          <h2 id="room-name">The Linen Salon</h2>
+          <p id="room-description">A quiet study in warm daylight.</p>
+        </div>
+        <div id="room-count" class="room-count">Arranging the collection…</div>
+        <p id="room-status" class="room-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <header class="top-bar" aria-label="Gallery controls">
+    <div class="bar-group">
+      <button id="prev-btn" class="icon-btn" title="Previous (←)" aria-label="Previous" disabled>‹</button>
+      <button id="refresh-btn" class="icon-btn" title="Refresh (Space / R)" aria-label="Refresh">↻</button>
+      <button id="daily-btn" class="icon-btn" title="Artwork of the day" aria-label="Artwork of the day">☼</button>
+      <div class="menu-wrap">
+        <button id="tour-btn" class="icon-btn" title="Curated tours" aria-label="Curated tours">⌘</button>
+        <div id="tour-menu" class="menu-pop" hidden></div>
+      </div>
+      <div class="menu-wrap">
+        <button id="filter-btn" class="icon-btn" title="Era filter" aria-label="Era filter">◈</button>
+        <div id="filter-menu" class="menu-pop" hidden></div>
+      </div>
+      <button id="search-btn" class="icon-btn" title="Search (Ctrl/Cmd+K)" aria-label="Search">⌕</button>
+    </div>
+
+    <div class="bar-group">
+      <button id="save-btn" class="icon-btn" title="Save (S)" aria-label="Save">♡</button>
+      <button id="saved-btn" class="icon-btn pill-count" title="Saved collection" aria-label="Saved collection">
+        <span>★</span><em id="saved-count">0</em>
+      </button>
+      <button id="recent-btn" class="icon-btn" title="Recently viewed artworks" aria-label="Recently viewed artworks">↶</button>
+      <button id="room-btn" class="icon-btn" title="Enter gallery room" aria-label="Enter gallery room" aria-pressed="false">▧</button>
+      <button id="fit-btn" class="icon-btn" title="Fit / Fill (F)" aria-label="Fit or Fill">⤢</button>
+      <button id="fullscreen-btn" class="icon-btn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+      <button id="download-btn" class="icon-btn" title="Download (D)" aria-label="Download">↓</button>
+      <button id="share-btn" class="icon-btn" title="Share artwork" aria-label="Share artwork">↗</button>
+      <button id="details-btn" class="icon-btn" title="Artwork details and palette" aria-label="Artwork details">ⓘ</button>
+      <button id="contrast-btn" class="icon-btn" title="Toggle caption contrast" aria-label="Toggle caption contrast" aria-pressed="false">◐</button>
+      <button id="zen-btn" class="icon-btn" title="Zen mode (H)" aria-label="Zen mode">◌</button>
+      <button id="about-btn" class="icon-btn" title="About & API sources" aria-label="About">i</button>
+    </div>
+  </header>
+
+  <button id="exit-fullscreen-btn" class="floating-exit" title="Exit Fullscreen" aria-label="Exit Fullscreen" hidden>⛶</button>
+  <button id="exit-zen-btn" class="floating-exit" title="Exit Zen mode" aria-label="Exit Zen mode" hidden>◉</button>
+
+  <div id="search-modal" class="overlay" hidden>
+    <div class="sheet">
+      <button id="close-search" class="sheet-close" aria-label="Close">✕</button>
+      <h2>Search Museums</h2>
+      <input id="search-input" type="search" placeholder="Artist, title, or movement..." />
+      <div class="search-filters" aria-label="Search filters">
+        <label>Match
+          <select id="search-field">
+            <option value="any">Title or artist</option>
+            <option value="artist">Artist</option>
+            <option value="title">Title</option>
+          </select>
+        </label>
+        <label>Museum
+          <select id="museum-filter">
+            <option value="">All museums</option>
+            <option value="aic">Art Institute of Chicago</option>
+            <option value="cma">Cleveland Museum of Art</option>
+            <option value="met">The Metropolitan Museum of Art</option>
+            <option value="europeana">Europeana sources</option>
+            <option value="smithsonian">Smithsonian Open Access</option>
+          </select>
+        </label>
+        <label>Medium
+          <input id="medium-filter" type="search" placeholder="e.g. oil on canvas" />
+        </label>
+        <label>From year
+          <input id="year-from" type="number" min="1" max="2100" inputmode="numeric" />
+        </label>
+        <label>To year
+          <input id="year-to" type="number" min="1" max="2100" inputmode="numeric" />
+        </label>
+      </div>
+      <div id="search-results" class="results"></div>
+    </div>
+  </div>
+
+  <aside id="saved-drawer" class="drawer" hidden>
+    <div class="drawer-top">
+      <h2 id="collection-heading">Saved collection</h2>
+      <div class="drawer-actions">
+        <label id="saved-sort-label" class="sort-label">Sort
+          <select id="saved-sort" aria-label="Sort saved artworks">
+            <option value="recent">Recently saved</option>
+            <option value="title">Title</option>
+            <option value="artist">Artist</option>
+          </select>
+        </label>
+        <button id="export-saved" class="text-btn">Export</button>
+        <button id="import-saved" class="text-btn">Import</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden />
+        <button id="close-saved" class="sheet-close" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div id="saved-grid" class="saved-grid"></div>
+  </aside>
+
+  <div id="details-modal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="details-heading" hidden>
+    <div class="sheet">
+      <button id="close-details" class="sheet-close" aria-label="Close">✕</button>
+      <p class="kicker">Gallery record</p>
+      <h2 id="details-heading">Artwork details</h2>
+      <dl id="detail-list" class="detail-list"></dl>
+      <h3>Artwork palette</h3>
+      <p id="palette-status" class="palette-status">Palette will appear when available.</p>
+      <div id="palette-swatches" class="palette-swatches" role="list" aria-label="Artwork color palette"></div>
+      <a id="details-source" class="art-link" href="#" target="_blank" rel="noopener noreferrer">View museum record ↗</a>
+    </div>
+  </div>
+
+  <div id="share-modal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="share-heading" hidden>
+    <div class="sheet">
+      <button id="close-share" class="sheet-close" aria-label="Close">✕</button>
+      <p class="kicker">Pass it along</p>
+      <h2 id="share-heading">Share this artwork</h2>
+      <p class="lead">This link includes the artwork details and opens directly to this work.</p>
+      <input id="share-url" type="url" readonly aria-label="Shareable artwork link" />
+      <button id="copy-share" class="primary-btn">Copy link</button>
+    </div>
+  </div>
+
+  <div id="about-modal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="about-heading" hidden>
+    <div class="sheet sheet-wide">
+      <button id="close-about" class="sheet-close" aria-label="Close">✕</button>
+      <p class="kicker">Open-access museum gallery</p>
+      <h2 id="about-heading">About Atelier</h2>
+      <p class="lead">
+        A quiet, full-screen viewer for real works from open-access museum collections. The focus is on looking closely, without ads or synthetic artwork.
+      </p>
+
+      <h3>How to Use</h3>
+      <ul class="info-list">
+        <li><strong>Refresh / ← →:</strong> Cycle real artworks; step back through session history.</li>
+        <li><strong>Room / Fit / Fullscreen / Zen:</strong> Enter a changing gallery room, adjust framing, use browser fullscreen, or hide the HUD.</li>
+        <li><strong>Save & Download:</strong> Bookmark works, add notes, export your collection, or download original files.</li>
+        <li><strong>Recently viewed:</strong> Reopen recent works and save them for later.</li>
+        <li><strong>Room Mode:</strong> Cycle five gallery rooms with two or three framed works; select a frame to focus it.</li>
+        <li><strong>Share / Tours / Daily:</strong> Share a work, follow a curated tour, or discover today's artwork.</li>
+        <li><strong>Keyboard:</strong> Use ← / → to navigate, F to fit, S to save, D to download, H for Zen, and ? for shortcuts.</li>
+      </ul>
+
+      <h3>Art APIs & Sources</h3>
+      <ul class="sources">
+        <li><strong>Art Institute of Chicago</strong> — Keyless JSON + IIIF 2.0; CC0 public-domain flags.</li>
+        <li><strong>The Metropolitan Museum of Art</strong> — Keyless Collection API (<code>v1.1/search</code>); verify <code>isPublicDomain</code>.</li>
+        <li><strong>Cleveland Museum of Art</strong> — Keyless Open Access API; CC0 web/print images.</li>
+        <li><strong>Rijksmuseum</strong> — Keyless Linked Art search endpoint.</li>
+        <li><strong>Europeana & Smithsonian Open Access</strong> — Optional public-client API keys in <code>config.js</code> for expanded archives; never put private secrets in browser code.</li>
+      </ul>
+
+      <a class="gh-link" href="https://github.com/armann9941" target="_blank" rel="noopener noreferrer">GitHub — armann9941 ↗</a>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
